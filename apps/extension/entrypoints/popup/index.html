@@ -89,7 +89,7 @@
         <dl class="update-versions">
           <div>
             <dt>Installed</dt>
-            <dd>v<span id="update-installed-version">0.3.0</span></dd>
+            <dd>v<span id="update-installed-version">0.4.0</span></dd>
           </div>
           <div id="update-available-row" class="hidden">
             <dt>Available</dt>
@@ -97,12 +97,28 @@
           </div>
         </dl>
         <p id="update-last-checked" class="update-last-checked hidden"></p>
-        <p id="update-backup-reminder" class="update-backup-reminder hidden">Export a local backup before updating. It includes private per-link management keys, but never your main access code.</p>
+        <p id="update-backup-reminder" class="update-backup-reminder hidden">Back up your link history before updating. Keep the file private because it includes link management keys. Keep your main access code separately.</p>
         <div class="update-actions">
           <button id="check-updates" class="secondary" type="button">Check updates</button>
           <button id="update-export-backup" class="secondary hidden" type="button">Export backup</button>
-          <button id="view-update-release" class="hidden" type="button">View release</button>
+          <button id="download-update" class="hidden" type="button">Download update</button>
         </div>
+        <button id="view-update-release" class="secondary hidden" type="button">Release notes</button>
+        <p id="update-download-missing" class="update-summary hidden" role="status">The download is unavailable. Check the release notes for details or try again later.</p>
+        <details id="update-guide" class="update-guide hidden">
+          <summary>How to install the update</summary>
+          <ol id="chrome-update-steps" class="hidden">
+            <li>Extract the ZIP over the same LinkWisp folder you originally loaded.</li>
+            <li>Open <code>chrome://extensions</code> and select <strong>Reload</strong> on LinkWisp.</li>
+            <li>Open LinkWisp and verify the installed version.</li>
+          </ol>
+          <ol id="firefox-update-steps" class="hidden">
+            <li>Open <code>about:addons</code> and choose <strong>Install Add-on From File</strong> from the gear menu.</li>
+            <li>Select the signed XPI and approve the update.</li>
+            <li>Open LinkWisp and verify the installed version.</li>
+          </ol>
+          <p>Keep your existing installation to preserve your saved connection and history.</p>
+        </details>
       </section>
 
       <section class="backup-section view-panel hidden" data-view-panel="settings" aria-labelledby="backup-heading">
@@ -119,7 +135,7 @@
         <button id="open-about" class="about-trigger" type="button">
           <span>
             <strong>About LinkWisp</strong>
-            <small>Version <span data-about-version>0.3.0</span></small>
+            <small>Version <span data-about-version>0.4.0</span></small>
           </span>
           <span class="about-arrow" aria-hidden="true">&rsaquo;</span>
         </button>
@@ -159,7 +175,7 @@
         <div>
           <p class="eyebrow">ABOUT THE EXTENSION</p>
           <h2 id="about-heading">LinkWisp</h2>
-          <p>Version <span data-about-version>0.3.0</span></p>
+          <p>Version <span data-about-version>0.4.0</span></p>
         </div>
       </div>
       <p class="about-copy">A local-first tool for creating clean, shareable short links through a service you control.</p>

@@ -2,6 +2,11 @@
 
 All notable LinkWisp changes are recorded here. Versions follow semantic versioning.
 
+## 0.4.0 (unreleased)
+
+- Added direct downloads for the matching Chrome ZIP or signed Firefox XPI, with release notes available separately.
+- Added browser-specific upgrade instructions and clearer backup and access-code guidance.
+
 ## 0.3.0 - 2026-07-30
 
 ### Added

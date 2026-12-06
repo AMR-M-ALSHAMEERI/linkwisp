@@ -277,7 +277,11 @@ button:disabled { cursor: wait; opacity: 0.6; }
 }
 .update-actions[data-state="available"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .update-actions button { margin-top: 10px; }
-.update-actions[data-state="available"] #view-update-release { grid-column: 1 / -1; }
+.update-actions #download-update { grid-column: 1 / -1; }
+.update-guide { margin-top: 10px; color: #244d35; }
+.update-guide summary { cursor: pointer; font-weight: 700; }
+.update-guide ol { padding-inline-start: 20px; line-height: 1.5; }
+.update-guide p { margin-bottom: 0; }
 .update-section[data-state="current"] .update-actions button {
   margin-top: 8px;
   padding-block: 8px;

@@ -5,6 +5,7 @@ export const UPDATE_REQUEST_TIMEOUT_MS = 6_000;
 
 const REPOSITORY_PATH = "AMR-M-ALSHAMEERI/linkwisp";
 const RELEASES_BASE_URL = `https://github.com/${REPOSITORY_PATH}/releases/tag/`;
+const DOWNLOAD_BASE_URL = `https://github.com/${REPOSITORY_PATH}/releases/download/`;
 const API_BASE_URL = `https://api.github.com/repos/${REPOSITORY_PATH}/releases`;
 const LATEST_RELEASE_API_URL = `${API_BASE_URL}/latest`;
 
@@ -16,6 +17,7 @@ export interface StableRelease {
   version: string;
   releaseUrl: string;
   publishedAt?: string;
+  downloadUrl?: string;
 }
 
 export interface UpdateResult {
@@ -23,6 +25,7 @@ export interface UpdateResult {
   installedVersion: string;
   latestVersion?: string;
   releaseUrl?: string;
+  downloadUrl?: string;
   checkedAt: number;
   platform: UpdatePlatform;
 }
@@ -93,6 +96,23 @@ function validPublishedAt(value: unknown): string | undefined {
     : undefined;
 }
 
+function expectedDownloadUrl(platform: UpdatePlatform, version: string): string {
+  return platform === "chrome"
+    ? `${DOWNLOAD_BASE_URL}v${version}/linkwisp-${version}-chrome.zip`
+    : `${DOWNLOAD_BASE_URL}firefox-v${version}/3560a728607a487a9469-${version}.xpi`;
+}
+
+function releaseDownload(assets: unknown, platform: UpdatePlatform, version: string) {
+  if (!Array.isArray(assets)) return {};
+  const downloadUrl = expectedDownloadUrl(platform, version);
+  const name = downloadUrl.slice(downloadUrl.lastIndexOf("/") + 1);
+  const matches = assets.map(objectValue).filter(asset => asset?.name === name);
+  const asset = matches.length === 1 ? matches[0] : null;
+  return asset?.state === "uploaded" && asset.browser_download_url === downloadUrl
+    ? { downloadUrl }
+    : {};
+}
+
 export function validateLatestRelease(value: unknown): StableRelease | null {
   const release = objectValue(value);
   if (!release || release.draft !== false || release.prerelease !== false) return null;
@@ -106,7 +126,8 @@ export function validateLatestRelease(value: unknown): StableRelease | null {
   return {
     version,
     releaseUrl: expectedUrl,
-    publishedAt: validPublishedAt(release.published_at)
+    publishedAt: validPublishedAt(release.published_at),
+    ...releaseDownload(release.assets, "chrome", version)
   };
 }
 
@@ -122,7 +143,8 @@ export function validateFirefoxRelease(value: unknown, version: string): StableR
   return {
     version,
     releaseUrl: expectedUrl,
-    publishedAt: validPublishedAt(release.published_at)
+    publishedAt: validPublishedAt(release.published_at),
+    ...releaseDownload(release.assets, "firefox", version)
   };
 }
 
@@ -172,6 +194,10 @@ export function normalizeUpdateCache(
     installedVersion,
     latestVersion,
     releaseUrl: cache.kind === "available" ? releaseUrl : undefined,
+    ...(cache.kind === "available" && latestVersion
+      && cache.downloadUrl === expectedDownloadUrl(platform, latestVersion)
+      ? { downloadUrl: cache.downloadUrl as string }
+      : {}),
     checkedAt,
     platform
   };
@@ -260,6 +286,7 @@ export async function checkForUpdate(options: {
       installedVersion,
       latestVersion: latest.version,
       releaseUrl: latest.releaseUrl,
+      ...(latest.downloadUrl ? { downloadUrl: latest.downloadUrl } : {}),
       checkedAt: now,
       platform: options.platform
     };
@@ -281,6 +308,7 @@ export async function checkForUpdate(options: {
         installedVersion,
         latestVersion: latest.version,
         releaseUrl: firefoxRelease.releaseUrl,
+        ...(firefoxRelease.downloadUrl ? { downloadUrl: firefoxRelease.downloadUrl } : {}),
         checkedAt: now,
         platform: options.platform
       }
