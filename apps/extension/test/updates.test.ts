@@ -68,6 +68,28 @@ describe("semantic version handling", () => {
 });
 
 describe("release validation", () => {
+  it("accepts only the exact uploaded package for the matching platform and version", () => {
+    const chromeAsset = {
+      name: "linkwisp-0.3.0-chrome.zip",
+      browser_download_url: "https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/download/v0.3.0/linkwisp-0.3.0-chrome.zip",
+      state: "uploaded"
+    };
+    const firefoxAsset = {
+      name: "3560a728607a487a9469-0.3.0.xpi",
+      browser_download_url: "https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/download/firefox-v0.3.0/3560a728607a487a9469-0.3.0.xpi",
+      state: "uploaded"
+    };
+    expect(validateLatestRelease(latestRelease("0.3.0", { assets: [chromeAsset] }))?.downloadUrl)
+      .toBe(chromeAsset.browser_download_url);
+    expect(validateFirefoxRelease(firefoxRelease("0.3.0", { assets: [firefoxAsset] }), "0.3.0")?.downloadUrl)
+      .toBe(firefoxAsset.browser_download_url);
+    for (const asset of [firefoxAsset, { ...chromeAsset, state: "starter" }, {
+      ...chromeAsset, browser_download_url: "https://example.com/package.zip"
+    }]) {
+      expect(validateLatestRelease(latestRelease("0.3.0", { assets: [asset] }))?.downloadUrl)
+        .toBeUndefined();
+    }
+  });
   it("accepts only the exact official stable release URL", () => {
     expect(validateLatestRelease(latestRelease())).toEqual({
       version: "0.3.0",
@@ -253,5 +275,10 @@ describe("local update cache", () => {
       platform: "firefox"
     });
     expect(normalizeUpdateCache(cache, "0.2.0", "firefox")).toEqual(cache);
+  });
+
+  it("drops an invalid cached download while preserving the official release link", () => {
+    const cache = { ...updateCache(available), downloadUrl: "https://example.com/package.zip" };
+    expect(normalizeUpdateCache(cache, "0.2.0", "chrome")).toEqual(updateCache(available));
   });
 });

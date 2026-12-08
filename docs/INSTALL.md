@@ -72,7 +72,7 @@ Do not delete or move the extracted folder while the extension is installed.
 The XPI is signed by Mozilla and uses the stable Firefox add-on ID `linkwisp@amr-m-alshameeri`. Its published SHA-256 is:
 
 ```text
-a3fddf6473ca645f502fd91d4da9ea6fde0595db366254a80c9b710fd0fae4f1
+dfd58a7e82db04d534b158a9de9bf8715b71bf5ddd4a701ad426e40bd1fdc17b
 ```
 
 This package passed Mozilla validation, artifact inspection, and permanent-installation testing in ordinary Firefox. Downloading it does not provide access to the maintainer's private Worker or credentials.
@@ -90,20 +90,20 @@ Selecting **Delete** opens LinkWisp's branded destructive-action dialog. It expl
 GitHub-installed Chrome extensions do not install updates automatically. LinkWisp checks GitHub's official latest release at most once every 24 hours and shows a quiet indicator in **Settings** when a newer version is available. Select **Check updates** to refresh immediately.
 
 1. Select **Export backup** in the update card, or export under **Local backup**.
-2. Select **View release** and download the official Chrome ZIP.
+2. Select **Download Chrome update** when offered. In earlier versions, select **View release** and download the official Chrome ZIP there.
 3. Extract the newest release over the existing extension folder.
 4. Open `chrome://extensions`.
 5. Find **LinkWisp** and select **Reload**.
 
-Browser-local storage normally survives a reload or code update. Export remains the safest backup.
+Reloading from the same installed folder normally preserves local history, preferences, Worker address, and access code. Keep your existing installation. A history backup can restore links and their management keys. If you set up a fresh installation or profile, re-enter the Worker address and access code from your own records.
 
 ## Updating Firefox
 
-The self-distributed Firefox package does not install updates automatically. When update checking is enabled, LinkWisp reports a new version only after the matching `firefox-vX.Y.Z` GitHub release exists, so **View release** leads to the Mozilla-signed XPI rather than the Chrome package.
+The self-distributed Firefox package uses manual upgrades. When update checking is enabled, LinkWisp reports a new version only after the matching `firefox-vX.Y.Z` GitHub release exists. Use **Download Firefox update** when offered, or open the release page to download the signed XPI.
 
 Firefox asks for an optional technical-and-interaction data permission before the first update check. This permission covers the anonymous GitHub Releases request. If you decline it, only update notifications remain off; every core LinkWisp feature continues to work. You can select **Check updates** later to request the permission again.
 
-Export local history as a precaution, download the newer signed XPI from the Firefox release, and install it through **Install Add-on From File**. A newer signed package with the same Gecko ID upgrades the existing installation while normally preserving browser-local storage.
+Export local history as a precaution and install the downloaded XPI through **Install Add-on From File**. A newer signed package with the same Gecko ID upgrades the existing installation while normally preserving browser-local storage, including the Worker address and access code.
 
 ## Back up or move local history
 

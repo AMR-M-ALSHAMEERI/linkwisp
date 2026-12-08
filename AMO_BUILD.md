@@ -5,7 +5,7 @@ This file accompanies the source archive submitted to addons.mozilla.org for the
 ## Submitted extension
 
 - Add-on: LinkWisp
-- Version: `0.3.0`
+- Version: `0.4.0`
 - Gecko ID: `linkwisp@amr-m-alshameeri`
 - Target: Firefox Manifest V2
 - Distribution: Mozilla-signed self-distribution (unlisted)
@@ -39,7 +39,7 @@ pnpm zip:firefox
 The unsigned Firefox package is generated at:
 
 ```text
-apps/extension/.output/linkwispextension-0.3.0-firefox.zip
+apps/extension/.output/linkwispextension-0.4.0-firefox.zip
 ```
 
 The unpacked build used to create it is:

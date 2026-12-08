@@ -99,6 +99,11 @@ const updateActions = document.querySelector<HTMLElement>(".update-actions")!;
 const checkUpdatesButton = document.querySelector<HTMLButtonElement>("#check-updates")!;
 const updateExportBackupButton = document.querySelector<HTMLButtonElement>("#update-export-backup")!;
 const viewUpdateReleaseButton = document.querySelector<HTMLButtonElement>("#view-update-release")!;
+const downloadUpdateButton = document.querySelector<HTMLButtonElement>("#download-update")!;
+const updateDownloadMissing = document.querySelector<HTMLElement>("#update-download-missing")!;
+const updateGuide = document.querySelector<HTMLDetailsElement>("#update-guide")!;
+const chromeUpdateSteps = document.querySelector<HTMLElement>("#chrome-update-steps")!;
+const firefoxUpdateSteps = document.querySelector<HTMLElement>("#firefox-update-steps")!;
 const editDialog = document.querySelector<HTMLDialogElement>("#edit-dialog")!;
 const editForm = document.querySelector<HTMLFormElement>("#edit-form")!;
 const editShortUrl = document.querySelector<HTMLElement>("#edit-short-url")!;
@@ -122,6 +127,7 @@ let currentEditRecordKey = "";
 let editSaving = false;
 let resolveConfirmation: ((confirmed: boolean) => void) | undefined;
 let currentUpdateReleaseUrl = "";
+let currentUpdateDownloadUrl = "";
 
 type AppView = "create" | "links" | "settings";
 
@@ -227,6 +233,10 @@ function formatLastChecked(timestamp: number): string {
 
 function renderUpdatePermissionRequired(manual: boolean): void {
   currentUpdateReleaseUrl = "";
+  currentUpdateDownloadUrl = "";
+  downloadUpdateButton.classList.add("hidden");
+  updateDownloadMissing.classList.add("hidden");
+  updateGuide.classList.add("hidden");
   updateSection.dataset.state = "permission";
   updateNavIndicator.classList.add("hidden");
   updateAvailableRow.classList.add("hidden");
@@ -251,6 +261,14 @@ function renderUpdateResult(result: UpdateResult, manual: boolean): void {
     && typeof result.releaseUrl === "string";
 
   currentUpdateReleaseUrl = available ? result.releaseUrl! : "";
+  currentUpdateDownloadUrl = available ? result.downloadUrl ?? "" : "";
+  const firefox = result.platform === "firefox";
+  downloadUpdateButton.textContent = firefox ? "Download Firefox update" : "Download Chrome update";
+  downloadUpdateButton.classList.toggle("hidden", !currentUpdateDownloadUrl);
+  updateDownloadMissing.classList.toggle("hidden", !available || Boolean(currentUpdateDownloadUrl));
+  updateGuide.classList.toggle("hidden", !available);
+  chromeUpdateSteps.classList.toggle("hidden", firefox);
+  firefoxUpdateSteps.classList.toggle("hidden", !firefox);
   updateSection.dataset.state = result.kind;
   updateNavIndicator.classList.toggle("hidden", !available);
   updateAvailableRow.classList.toggle("hidden", !available);
@@ -661,6 +679,15 @@ for (const button of navButtons) {
 toastCloseButton.addEventListener("click", () => setStatus(""));
 
 checkUpdatesButton.addEventListener("click", () => refreshUpdate(true, true));
+downloadUpdateButton.addEventListener("click", async () => {
+  if (!currentUpdateDownloadUrl) return;
+  updateGuide.open = true;
+  try {
+    await browser.tabs.create({ url: currentUpdateDownloadUrl, active: false });
+  } catch {
+    setStatus("Could not open the download. Try the release notes.", "error");
+  }
+});
 viewUpdateReleaseButton.addEventListener("click", async () => {
   if (!currentUpdateReleaseUrl) return;
   await browser.tabs.create({ url: currentUpdateReleaseUrl });
