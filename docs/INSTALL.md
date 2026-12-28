@@ -2,7 +2,7 @@
 
 This guide is for users who do not need to read or build the source code.
 
-> Chrome users should download the newest `linkwisp-X.Y.Z-chrome.zip` from the repository's [latest release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/latest). Firefox users should download the signed `.xpi` from the separate [Firefox v0.3.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.3.0). Do not use GitHub's automatically generated source archives.
+> Chrome users should download the newest `linkwisp-X.Y.Z-chrome.zip` from the repository's [latest release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/latest). Firefox users should download the signed `.xpi` from the separate [Firefox v0.4.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.4.0). Do not use GitHub's automatically generated source archives.
 
 The Chrome package is an unpacked-extension ZIP. The Firefox package is a Mozilla-signed, permanently installable XPI distributed through Mozilla's unlisted channel. It is not searchable in the Firefox Add-ons marketplace.
 
@@ -62,7 +62,7 @@ Do not delete or move the extracted folder while the extension is installed.
 
 ## Firefox
 
-1. Open the [LinkWisp Firefox v0.3.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.3.0).
+1. Open the [LinkWisp Firefox v0.4.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.4.0).
 2. Download its Mozilla-signed `.xpi` and matching `.sha256` file.
 3. Open Firefox and enter `about:addons` in the address bar.
 4. Open the gear menu and choose **Install Add-on From File**.
@@ -72,7 +72,7 @@ Do not delete or move the extracted folder while the extension is installed.
 The XPI is signed by Mozilla and uses the stable Firefox add-on ID `linkwisp@amr-m-alshameeri`. Its published SHA-256 is:
 
 ```text
-dfd58a7e82db04d534b158a9de9bf8715b71bf5ddd4a701ad426e40bd1fdc17b
+ff555776de8cd4be2ed3fcfdfb29f97edcb4cb6f7b1c1cf830977e4eefec813b
 ```
 
 This package passed Mozilla validation, artifact inspection, and permanent-installation testing in ordinary Firefox. Downloading it does not provide access to the maintainer's private Worker or credentials.

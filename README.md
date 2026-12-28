@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/latest">Chrome download</a>
   ·
-  <a href="https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.3.0">Firefox download</a>
+  <a href="https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.4.0">Firefox download</a>
   ·
   <a href="docs/INSTALL.md">Install</a>
   ·
@@ -49,7 +49,7 @@ Most URL shorteners make link management, history, and analytics part of a third
 
 The repository is public for learning and portfolio review, while every deployed service remains controlled by its owner.
 
-## What v0.3.0 delivers
+## What v0.4.0 delivers
 
 - **Fast creation:** shorten the current tab, remove common tracking parameters, choose an alias and expiration, and copy the result.
 - **Lifecycle management:** edit destinations and expiration, disable or re-enable links, and permanently delete mappings.
@@ -58,7 +58,7 @@ The repository is public for learning and portfolio review, while every deployed
 - **Clear failure states:** show branded, privacy-safe pages for disabled, expired, deleted, and unknown links.
 - **Safer destructive actions:** use consistent confirmation dialogs for local history clearing and permanent online deletion.
 - **Cross-browser engineering:** ship Chrome Manifest V3 and continuously build and strictly lint a Firefox Manifest V2 target.
-- **Privacy-aware update notices:** check the official GitHub release through a 24-hour cache, route each browser to its correct package, and keep installation under the user's control.
+- **Privacy-aware update notices:** check the official GitHub release with a 24-hour cache, download the Chrome ZIP or signed Firefox XPI directly, and follow the browser-specific upgrade guide.
 
 ## Architecture
 
@@ -91,7 +91,7 @@ Your production access code is a Cloudflare secret—it is never committed, pack
 
 ## Install or self-host
 
-The [latest GitHub Release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/latest) provides the Chrome ZIP and its SHA-256 checksum. The archive includes an offline `INSTALL.html`. Firefox users can download the separately audited [Mozilla-signed Firefox v0.3.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.3.0). The complete walkthrough for both browsers is available in [docs/INSTALL.md](docs/INSTALL.md).
+The [latest GitHub Release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/latest) provides the Chrome ZIP and its SHA-256 checksum. The archive includes an offline `INSTALL.html`. Firefox users can download the separately audited [Mozilla-signed Firefox v0.4.0 release](https://github.com/AMR-M-ALSHAMEERI/linkwisp/releases/tag/firefox-v0.4.0). The complete walkthrough for both browsers is available in [docs/INSTALL.md](docs/INSTALL.md).
 
 LinkWisp is a self-hosted tool, not a shared public shortening account. To create links, deploy the Worker and D1 database to your own Cloudflare account by following [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), then enter that Worker address and your private access code during onboarding. A custom domain is optional; a `workers.dev` address is sufficient.
 

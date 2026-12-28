@@ -69,7 +69,7 @@ Mozilla may sign automatically or select the submission for manual review. Do no
 
 Do not modify the existing `v0.2.0` GitHub Release or move its tag. A signed Firefox artifact must be published through a separately approved immutable release decision.
 
-For `v0.3.0`, prepare and submit the exact clean release commit, audit and test the returned signed XPI, then publish it under the separate immutable tag `firefox-v0.3.0`. Publish that signed Firefox release before making the normal `v0.3.0` Chrome release the latest stable release, so Firefox update routing never points to an unavailable package.
+For each version, prepare and submit the exact clean release commit, audit and test the returned signed XPI, then publish it under a separate immutable tag such as `firefox-vX.Y.Z`. Publish and verify the signed Firefox release before making the matching `vX.Y.Z` Chrome release Latest. This ensures Firefox update checks can find the signed package as soon as the matching stable version is advertised.
 
 ## Published Firefox v0.2.0
 
